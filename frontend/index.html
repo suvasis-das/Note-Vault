@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Animated 3D Background -->
+    <div class="bg-scene">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-pen-to-square"></i></div>
+                <h2>Edit Note</h2>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="field-group">
+                    <label>Title</label>
+                    <input type="text" id="editTitle" placeholder="Note title..." />
+                </div>
+                <div class="field-group">
+                    <label>Description</label>
+                    <textarea id="editDescription" placeholder="Note description..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+                <button class="btn-save" onclick="saveEdit()">
+                    <i class="fas fa-check"></i> Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div id="deleteModal" class="modal-overlay" onclick="closeDeleteModalOutside(event)">
+        <div class="modal-box modal-box-sm">
+            <div class="modal-header">
+                <div class="modal-icon danger-icon"><i class="fas fa-trash"></i></div>
+                <h2>Delete Note?</h2>
+                <button class="modal-close" onclick="closeDeleteModal()"><i class="fas fa-xmark"></i></button>
+            </div>
+            <p class="delete-msg">This action cannot be undone. The note will be permanently removed.</p>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn-danger" onclick="confirmDelete()">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-wrapper">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-brand">
+                <div class="brand-icon"><i class="fas fa-note-sticky"></i></div>
+                <div>
+                    <h1>NoteVault</h1>
+                    <span class="brand-sub">Your personal space for ideas</span>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill">
+                    <i class="fas fa-layer-group"></i>
+                    <span id="noteCount">0</span> notes
+                </div>
+            </div>
+        </header>
+
+        <!-- Create Note Card -->
+        <div class="create-card">
+            <div class="create-card-header">
+                <i class="fas fa-plus-circle"></i>
+                <span>Create New Note</span>
+            </div>
+            <div class="form-fields">
+                <div class="field-group">
+                    <label><i class="fas fa-heading"></i> Title</label>
+                    <input type="text" id="title" placeholder="Give your note a title..." autocomplete="off" />
+                </div>
+                <div class="field-group">
+                    <label><i class="fas fa-align-left"></i> Description</label>
+                    <textarea id="description" placeholder="Write your thoughts here..."></textarea>
+                </div>
+            </div>
+            <button class="btn-add" onclick="addNote()">
+                <span class="btn-add-inner">
+                    <i class="fas fa-plus"></i>
+                    <span>Add Note</span>
+                </span>
+                <div class="btn-shine"></div>
+            </button>
+        </div>
+
+        <!-- Notes Section -->
+        <div class="notes-section">
+            <div class="section-header">
+                <h2><i class="fas fa-book-open"></i> Your Notes</h2>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search notes..." oninput="filterNotes()" />
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="state-box">
+                <div class="spinner"></div>
+                <p>Loading your notes...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="state-box hidden">
+                <div class="empty-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>No notes yet</h3>
+                <p>Create your first note above and it will appear here.</p>
+            </div>
+
+            <!-- Notes Grid -->
+            <div id="notes-container" class="notes-grid"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
